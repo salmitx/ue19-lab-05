@@ -1,4 +1,4 @@
-name: Build et publication de l'image Docker
+name: Build, scan et publication de l'image Docker
 
 on:
   push:
@@ -9,7 +9,7 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-  build-and-push:
+  build-scan-push:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -18,6 +18,21 @@ jobs:
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v4
+
+      - name: Build de l'image en local (sans la publier)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ue19-lab-05:scan
+
+      - name: Scan de vulnérabilités avec Trivy
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: ue19-lab-05:scan
+          format: table
+          severity: CRITICAL,HIGH,MEDIUM
+          exit-code: '0'
 
       - name: Connexion au registre GitHub Packages
         uses: docker/login-action@v3
