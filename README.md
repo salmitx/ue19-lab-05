@@ -39,3 +39,18 @@ docker run --rm ghcr.io/salmitx/ue19-lab-05:main
 | `requirements.txt` | les dépendances Python |
 | `Dockerfile` | la recette pour construire l'image du conteneur |
 | `.github/workflows/docker.yml` | la GitHub Action qui construit, scanne et publie l'image |
+
+Chaque lancement affiche une nouvelle blague.
+
+## Crédits
+- Les blagues viennent de JokeAPI : https://v2.jokeapi.dev/
+- Projet réalisé par Salma dans le cadre du cours UE19 Sécurité opérationnelle à HELMo.
+
+## Licence
+Projet libre d'utilisation à but éducatif.
+
+## Exemple
+Quand on lance le programme on obtient par exemple :
+
+Pourquoi les plongeurs plongent-ils toujours en arrière ?
+... Parce que sinon ils tombent dans le bateau.
