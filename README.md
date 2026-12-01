@@ -1,16 +1,17 @@
 
 # ue19-lab-05 – Générateur de blagues
 
-Petit programme Python qui interroge l'API publique [JokeAPI](https://v2.jokeapi.dev/) et affiche une blague en français.
+programme Python qui interroge l'API publique [JokeAPI](https://v2.jokeapi.dev/) et affiche une blague en français.
 
 ## Fonctionnalités
 - appelle l'API JokeAPI avec la librairie `requests`
-- affiche une blague (en une ou deux parties : question puis chute)
-- mode "safe" activé pour éviter les blagues offensantes
+- affiche une blague
+- si la blague est en deux parties il affiche question puis reponse
+- mode "safe" activé pour eviter des blagues offensante
 - affiche un message clair si l'API ne répond pas
 
 ## Prérequis
-- Python 3.10 ou plus récent, **ou** Docker
+- Python 3 ou docker 
 
 ## Installation et lancement avec Python
 ```bash
@@ -26,12 +27,12 @@ docker build -t ue19-lab-05 .
 docker run --rm ue19-lab-05
 ```
 
-## Lancement depuis l'image publiée sur GitHub Packages
+## Lancer avec l'image de GitHub Packages
 ```bash
 docker run --rm ghcr.io/salmitx/ue19-lab-05:main
 ```
 
-## Fichiers
+## Fichiers du projet 
 | Fichier | Rôle |
 |---|---|
 | `app.py` | le programme qui interroge l'API |
